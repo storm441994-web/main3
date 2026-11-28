@@ -1,0 +1,195 @@
+// Engineers Syndicate Digital Platform — Production Prisma Schema (PostgreSQL)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleCode {
+  SUPER_ADMIN
+  GOVERNORATE_ADMIN
+  CONTRACT_REVIEWER
+  COMMITTEE_EDITOR
+  SUPPORT_AGENT
+  VENDOR
+  MEMBER
+}
+
+enum VendorLifecycleStatus {
+  DRAFT
+  DATA_COMPLETION
+  AWAITING_SIGNATURE
+  UNDER_REVIEW
+  NEEDS_CORRECTION
+  REJECTED
+  LIVE
+  SUSPENDED
+  EXPIRED
+}
+
+enum Sector {
+  MEDICAL
+  COMMERCIAL
+}
+
+model Governorate {
+  id                    Int       @id @default(autoincrement())
+  code                  String    @unique
+  nameAr                String    @unique @map("name_ar")
+  nameEn                String    @map("name_en")
+  isDefaultAnchor       Boolean   @default(false) @map("is_default_anchor")
+  whatsappSupportNumber String?   @map("whatsapp_support_number")
+  isActive              Boolean   @default(true) @map("is_active")
+  localities            Locality[]
+  branches              VendorBranch[]
+
+  @@map("governorates")
+}
+
+model Locality {
+  id            Int          @id @default(autoincrement())
+  governorateId Int          @map("governorate_id")
+  governorate   Governorate  @relation(fields: [governorateId], references: [id])
+  code          String       @unique
+  nameAr        String       @map("name_ar")
+  nameEn        String       @map("name_en")
+  localityType  String       @map("locality_type")
+  branches      VendorBranch[]
+
+  @@unique([governorateId, nameAr])
+  @@map("localities")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  phone        String
+  fullName     String    @map("full_name")
+  passwordHash String    @map("password_hash")
+  roleCode     RoleCode  @map("role_code")
+  mfaEnabled   Boolean   @default(false) @map("mfa_enabled")
+  mfaSecret    String?   @map("mfa_secret")
+  status       String    @default("ACTIVE")
+  member       Member?
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Member {
+  id                      Int            @id @default(autoincrement())
+  userId                  Int            @unique @map("user_id")
+  user                    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  syndicateNumber         String         @unique @map("syndicate_number")
+  nationalIdHash          String         @unique @map("national_id_hash")
+  nationalIdMasked        String         @map("national_id_masked")
+  divisionId              Int            @map("division_id")
+  governorateId           Int            @map("governorate_id")
+  localityId              Int?           @map("locality_id")
+  addressText             String         @map("address_text")
+  membershipStatus        String         @default("ACTIVE") @map("membership_status")
+  verifiedAgainstRegistry Boolean        @default(false) @map("verified_against_registry")
+  familyMembers           FamilyMember[]
+  digitalPasses           DigitalPass[]
+
+  @@map("members")
+}
+
+model FamilyMember {
+  id                Int           @id @default(autoincrement())
+  memberId          Int           @map("member_id")
+  member            Member        @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  fullName          String        @map("full_name")
+  relationship      String
+  birthDate         String?       @map("birth_date")
+  nationalIdMasked  String?       @map("national_id_masked")
+  eligibilityStatus String        @default("PENDING") @map("eligibility_status")
+  digitalPasses     DigitalPass[]
+
+  @@map("family_members")
+}
+
+model DigitalPass {
+  id             Int           @id @default(autoincrement())
+  passCode       String        @unique @map("pass_code")
+  holderType     String        @map("holder_type")
+  memberId       Int?          @map("member_id")
+  member         Member?       @relation(fields: [memberId], references: [id])
+  familyMemberId Int?          @map("family_member_id")
+  familyMember   FamilyMember? @relation(fields: [familyMemberId], references: [id])
+  status         String        @default("ACTIVE")
+  issuedAt       DateTime      @default(now()) @map("issued_at")
+
+  @@map("digital_passes")
+}
+
+model Vendor {
+  id                   Int                   @id @default(autoincrement())
+  ownerUserId          Int                   @map("owner_user_id")
+  vendorCode           String                @unique @map("vendor_code")
+  legalName            String                @map("legal_name")
+  tradeName            String                @map("trade_name")
+  sector               Sector
+  categoryId           Int                   @map("category_id")
+  commercialRegisterNo String                @map("commercial_register_no")
+  taxCardNo            String                @map("tax_card_no")
+  contactName          String                @map("contact_name")
+  contactPhone         String                @map("contact_phone")
+  contactEmail         String                @map("contact_email")
+  whatsappNumber       String?               @map("whatsapp_number")
+  lifecycleStatus      VendorLifecycleStatus @default(DRAFT) @map("lifecycle_status")
+  isPublished          Boolean               @default(false) @map("is_published")
+  branches             VendorBranch[]
+  contracts            Contract[]
+  offers               Offer[]
+
+  @@map("vendors")
+}
+
+model VendorBranch {
+  id            Int         @id @default(autoincrement())
+  vendorId      Int         @map("vendor_id")
+  vendor        Vendor      @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  governorateId Int         @map("governorate_id")
+  governorate   Governorate @relation(fields: [governorateId], references: [id])
+  localityId    Int         @map("locality_id")
+  locality      Locality    @relation(fields: [localityId], references: [id])
+  branchName    String      @map("branch_name")
+  addressText   String      @map("address_text")
+  phone         String
+  latitude      Float?
+  longitude     Float?
+  isActive      Boolean     @default(true) @map("is_active")
+
+  @@map("vendor_branches")
+}
+
+model Contract {
+  id                Int                   @id @default(autoincrement())
+  vendorId          Int                   @map("vendor_id")
+  vendor            Vendor                @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  contractNumber    String                @unique @map("contract_number")
+  versionNo         Int                   @default(1) @map("version_no")
+  status            VendorLifecycleStatus @default(DRAFT)
+  dataSnapshotJson  String                @map("data_snapshot_json")
+  snapshotHash      String                @map("snapshot_hash")
+
+  @@map("contracts")
+}
+
+model Offer {
+  id              Int      @id @default(autoincrement())
+  vendorId        Int      @map("vendor_id")
+  vendor          Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  serviceCode     String   @unique @map("service_code")
+  serviceName     String   @map("service_name")
+  discountPercent Float    @map("discount_percent")
+  termsAr         String   @map("terms_ar")
+  status          String   @default("DRAFT")
+
+  @@map("offers")
+}

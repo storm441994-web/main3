@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار لجنة الرعاية الصحية">
+      <path d="M60 10 L102 26 V60 C102 86 80 102 60 112 C40 102 18 86 18 60 V26 Z" fill="#0F2744" stroke="#10B981" stroke-width="3.5"/>
+      <rect x="53" y="34" width="14" height="44" rx="3" fill="#FFFFFF"/>
+      <rect x="38" y="49" width="44" height="14" rx="3" fill="#FFFFFF"/>
+      <path d="M26 78 H44 L51 64 L59 88 L67 72 L74 78 H94" fill="none" stroke="#E5C158" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>

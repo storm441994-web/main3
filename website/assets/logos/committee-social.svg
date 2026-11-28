@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار اللجنة الاجتماعية">
+      <rect x="6" y="6" width="108" height="108" rx="24" fill="#0F2744" stroke="#2DD4BF" stroke-width="3"/>
+      <circle cx="60" cy="40" r="14" fill="#E5C158"/>
+      <circle cx="38" cy="54" r="8" fill="#FFFFFF"/>
+      <circle cx="82" cy="54" r="8" fill="#FFFFFF"/>
+      <path d="M24 88 C28 70, 50 70, 60 84 C70 70, 92 70, 96 88" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 94 Q60 76 80 94" fill="none" stroke="#E5C158" stroke-width="4" stroke-linecap="round"/>
+    </svg>

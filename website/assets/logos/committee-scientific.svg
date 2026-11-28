@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار اللجنة العلمية">
+      <rect x="6" y="6" width="108" height="108" rx="24" fill="#0F2744" stroke="#C59B27" stroke-width="3"/>
+      <ellipse cx="60" cy="56" rx="34" ry="14" transform="rotate(30 60 56)" fill="none" stroke="#E5C158" stroke-width="2.5"/>
+      <ellipse cx="60" cy="56" rx="34" ry="14" transform="rotate(-30 60 56)" fill="none" stroke="#60A5FA" stroke-width="2.5"/>
+      <path d="M32 76 Q60 66 60 86 Q60 66 88 76 L88 90 Q60 80 60 96 Q60 80 32 90 Z" fill="#FFFFFF"/>
+      <circle cx="60" cy="56" r="6" fill="#E5C158"/>
+    </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار لجنة التحول الرقمي">
+      <rect x="6" y="6" width="108" height="108" rx="24" fill="#0F2744" stroke="#38BDF8" stroke-width="3"/>
+      <circle cx="60" cy="60" r="16" fill="none" stroke="#E5C158" stroke-width="4"/>
+      <circle cx="60" cy="60" r="6" fill="#38BDF8"/>
+      <line x1="60" y1="22" x2="60" y2="44" stroke="#38BDF8" stroke-width="3"/>
+      <line x1="60" y1="76" x2="60" y2="98" stroke="#38BDF8" stroke-width="3"/>
+      <line x1="22" y1="60" x2="44" y2="60" stroke="#38BDF8" stroke-width="3"/>
+      <line x1="76" y1="60" x2="98" y2="60" stroke="#38BDF8" stroke-width="3"/>
+      <circle cx="60" cy="22" r="5" fill="#E5C158"/>
+      <circle cx="60" cy="98" r="5" fill="#E5C158"/>
+      <circle cx="22" cy="60" r="5" fill="#E5C158"/>
+      <circle cx="98" cy="60" r="5" fill="#E5C158"/>
+    </svg>
